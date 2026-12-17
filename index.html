@@ -6,11 +6,11 @@
 <title>المصنع الافتراضي لطلاء رولات الألمنيوم</title>
 <meta name="claude:search" content="مشهد ثلاثي الأبعاد شبه واقعي لمصنع افتراضي فيه خط طلاء رولات ألمنيوم: مخزن مواد خام، فك الرول، المعالجة، الدهان، فرن المعالجة، التبريد والفحص، لف الرولات، بوابة الشحن ومكتب مدير المصنع. جولة كاميرا تلقائية بين المحطات مع إمكانية السحب والتدوير وتغيير لون الطلاء. Virtual factory 3D digital twin, aluminum coil coating line.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* عالم بصري واحد داكن: صالة مصنع، والواجهة لوحات زجاجية خفيفة فوق المشهد */
 :root{color-scheme:dark;--bg:#0c1117;--panel:rgba(14,20,27,.78);--line:rgba(255,255,255,.12);--ink:#eef2f5;--mute:#9aa7b3;--accent:#f26a1b;--ok:#35c98a;
---display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+--display:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif;--body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -120,7 +120,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hud{position:fixed;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px)}
 #title{top:16px;right:16px;padding:12px 16px;max-width:min(470px,calc(100% - 32px))}
 #title .brand{display:flex;gap:12px;align-items:center}#title svg{flex:none}
-#title h1{margin:0;font-family:var(--display);font-size:20px;font-weight:700;line-height:1.3;text-wrap:balance}
+#title h1{margin:0;font-family:var(--display);font-size:25px;font-weight:800;letter-spacing:0;color:#fff;font-weight:700;line-height:1.3;text-wrap:balance}
 #title p{margin:4px 0 0;font-size:13px;color:var(--mute)}
 #title .live{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:500}
 #title .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
@@ -298,7 +298,7 @@ const texHaz=cv(128,32,(g,w,h)=>{g.fillStyle='#f2b705';g.fillRect(0,0,w,h);g.fil
 texHaz.wrapS=THREE.RepeatWrapping;
 const texSlat=cv(64,64,(g,w,h)=>{for(let y=0;y<h;y+=8){const gr=g.createLinearGradient(0,y,0,y+8);gr.addColorStop(0,'#dfe4e8');gr.addColorStop(1,'#8f989f');g.fillStyle=gr;g.fillRect(0,y,w,8);}});
 texSlat.wrapS=texSlat.wrapT=THREE.RepeatWrapping;
-const sign=(txt,bg,fg,w=512,h=160,f='700 92px "Reem Kufi",Tahoma,sans-serif')=>cv(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font=f;g.textAlign='center';g.textBaseline='middle';g.direction=/[\u0600-\u06ff]/.test(txt)?'rtl':'ltr';g.fillText(txt,w/2,h/2+4);});
+const sign=(txt,bg,fg,w=512,h=160,f='700 92px "Cairo",Tahoma,sans-serif')=>cv(w,h,(g)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font=f;g.textAlign='center';g.textBaseline='middle';g.direction=/[\u0600-\u06ff]/.test(txt)?'rtl':'ltr';g.fillText(txt,w/2,h/2+4);});
 
 const mSteel=M(0x2c333a,.75,.5), mFrame=M(0x3b4a5a,.45,.45), mOrange=M(0xe8590c,.25,.45), mYellow=M(0xf2b705,.2,.5),
       mAlu=M(0xdfe3e7,1,.26), mStain=M(0xb7bfc6,1,.36), mDark=M(0x15181b,.3,.7), mRubber=M(0x1b1c1e,0,.9),
@@ -428,7 +428,7 @@ const finished=[];
 function drawLogo(g,cx,cy,r,fg,ac){g.lineJoin='round';g.lineWidth=r*.1;g.strokeStyle=fg;g.beginPath();g.moveTo(cx-r,cy);g.quadraticCurveTo(cx,cy-r*.95,cx+r,cy);g.quadraticCurveTo(cx,cy+r*.95,cx-r,cy);g.closePath();g.stroke();
   g.beginPath();g.arc(cx,cy,r*.36,0,7);g.stroke();g.fillStyle=fg;g.beginPath();g.arc(cx,cy,r*.14,0,7);g.fill();g.strokeStyle=ac;g.lineWidth=r*.12;g.lineCap='round';g.beginPath();g.moveTo(cx,cy-r*.9);g.lineTo(cx,cy+r*.9);g.stroke();}
 {const t=cv(1536,300,(g,w,h)=>{g.fillStyle='#10161c';g.fillRect(0,0,w,h);g.fillStyle='#f26a1b';g.fillRect(0,h-14,w,14);drawLogo(g,w-190,h/2-6,120,'#f3f5f7','#f26a1b');
-  g.fillStyle='#f3f5f7';g.font='700 80px "Reem Kufi",Tahoma,sans-serif';g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillText('شركة الدهانات المديونة',w-380,h/2-4);});
+  g.fillStyle='#f3f5f7';g.font='700 80px "Cairo",Tahoma,sans-serif';g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillText('شركة الدهانات المديونة',w-380,h/2-4);});
  B(11.2,2.3,.1,mSteel,-15,6.1,-10.9);const m=new THREE.Mesh(new THREE.PlaneGeometry(11,2.15),new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.55,roughness:.5}));m.position.set(-15,6.1,-10.84);scene.add(m);}
 
 // المكاتب
@@ -439,7 +439,7 @@ function office(x,title){const zf=-6.6;B(8,.3,4.3,mSteel,x,4.35,-8.75);for(const
  B(8,.05,.05,mYellow,x,5.5,zf+.5);for(let dx=-4;dx<=4;dx+=1)B(.04,1,.04,mYellow,x+dx,5,zf+.5);B(8,.1,.5,mSteel,x,4.5,zf+.3);
  const ol=new THREE.PointLight(0xffdfb0,6,8,2);ol.position.set(x,6.9,-8.6);ol.userData.keep=.8;scene.add(ol);
  for(const dx of[-2,2]){const l=B(1.2,.04,.3,new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff0d2,emissiveIntensity:3}),x+dx,7.18,-8.6);l.castShadow=false;}
- const tp=sign(title,'#10161c','#f3f5f7',768,160,'700 88px "Reem Kufi",Tahoma,sans-serif');B(3,.66,.06,mOrange,x,7.75,zf-.02);
+ const tp=sign(title,'#10161c','#f3f5f7',768,160,'700 88px "Cairo",Tahoma,sans-serif');B(3,.66,.06,mOrange,x,7.75,zf-.02);
  const pl=new THREE.Mesh(new THREE.PlaneGeometry(2.86,.56),new THREE.MeshStandardMaterial({map:tp,emissive:0xffffff,emissiveMap:tp,emissiveIntensity:.7}));pl.position.set(x,7.75,zf+.02);scene.add(pl);}
 const monTex=cv(256,160,(g,w,h)=>{g.fillStyle='#0d2c44';g.fillRect(0,0,w,h);g.fillStyle='#e9eef2';g.fillRect(12,12,w-24,18);g.fillStyle='#57c7c0';for(let i=0;i<6;i++)g.fillRect(12,42+i*18,60+((i*53)%150),8);g.fillStyle='#f26a1b';g.fillRect(w-70,h-60,50,44);});
 function deskSet(dx,dir){const z=-8.6;B(.8,.06,1.8,mWood,dx,5.25,z);for(const d of[-.85,.85])B(.7,.75,.06,mDark,dx,4.87,z+d);
@@ -669,7 +669,7 @@ function fundUI(){const r=Math.min(fund.raised,GOAL),left=GOAL-r,pc=r/GOAL*100,d
   const full=Math.floor(r/MAXC),part=(r%MAXC)/MAXC,se=$('seats');if(!se.children.length)for(let i=0;i<100;i++)se.append(document.createElement('i'));[...se.children].forEach((c,i)=>{c.style.background=i<full?'var(--accent)':i===full&&part>0?`linear-gradient(to left,var(--accent) ${part*100}%,rgba(255,255,255,.13) 0)`:'';});
   const nd=Math.ceil(left/MAXC);$('f-needline').innerHTML=done?'العدد اكتمل: الـ100 حصة اتباعوا':'باقي <b>'+nd+'</b> مستثمر على الأقل · الحصة $50,000 = 1%';$('i-need').textContent=nd;
   document.body.classList.toggle('funded',done);$('addbtn').hidden=done;$('resetbtn').hidden=!done;const lv=$('live');lv.textContent=done?'الشغل ماشي':'المصنع واقف';lv.classList.toggle('off',!done);lockUI();}
-function receipt(en){const W=1400,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),D='"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif',B='"IBM Plex Sans Arabic",Tahoma,sans-serif',ink='#10161c',ac='#f26a1b';
+function receipt(en){const W=1400,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),D='"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif',B='"IBM Plex Sans Arabic",Tahoma,sans-serif',ink='#10161c',ac='#f26a1b';
   const pct=(en.a/GOAL*100).toLocaleString('en-US',{maximumFractionDigits:3}),no='VF-'+String(en.no).padStart(4,'0'),d=new Date(en.d),date=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
   g.fillStyle='#f6f2ea';g.fillRect(0,0,W,H);g.strokeStyle='rgba(16,22,28,.045)';g.lineWidth=1;for(let i=-H;i<W;i+=26){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke();}
   g.strokeStyle='rgba(16,22,28,.25)';g.lineWidth=2;g.strokeRect(26,204,W-52,H-294);g.strokeStyle=ac;g.lineWidth=1;g.strokeRect(34,212,W-68,H-310);

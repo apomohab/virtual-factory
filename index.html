@@ -163,6 +163,7 @@ body:not(.funded) #hint{display:none}
 #inv .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 #inv .quick button{padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;direction:ltr}
 #inv .err{min-height:18px;margin:8px 0 0;font-size:13px;color:#ff8a70}
+#inv .go:disabled{opacity:.6}
 #inv .go{width:100%;margin-top:6px;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#16100b;font-size:16px;font-weight:600}
 #inv .demo{margin:10px 0 0;font-size:11px;color:var(--mute);text-align:center}
 #inv .x{display:block;margin:12px auto 0;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px}
@@ -224,7 +225,7 @@ body:not(.funded) #hint{display:none}
       <div class="quick"><button type="button" data-a="10000">$10,000</button><button type="button" data-a="25000">$25,000</button><button type="button" data-a="50000">$50,000</button></div>
       <p class="err" role="alert"></p>
       <button class="go" type="submit">إرسال</button>
-      <p class="demo">محاكاة: مفيش فلوس حقيقية بتتحول ولا ملكية فعلية.</p>
+      <p class="demo">محاكاة: مفيش فلوس حقيقية بتتحول ولا ملكية فعلية. اسمك والمبلغ بيتسجلوا عند إدارة المصنع.</p>
       <button class="x" type="button">إلغاء</button>
     </div>
     <div class="ok" hidden><div class="tick">✓</div><h2>تم تسجيل مبلغ استثمارك</h2><p id="i-okline"></p><p>نسبتك من المصنع</p><div class="pct" id="i-pct"></div><img id="i-rc" alt="إيصال الاستثمار (محاكاة)"><button class="go" id="i-dl" type="button">تحميل الإيصال على الجهاز</button><p class="demo" id="i-dlhint">لو التحميل ماشتغلش: اضغط مطولاً على صورة الإيصال واختار حفظ الصورة.</p><button class="x" type="button">تمام</button></div>
@@ -691,18 +692,19 @@ addEventListener('resize',resize);resize();
 
 const kS=document.getElementById('k-speed'),kT=document.getElementById('k-temp'),kL=document.getElementById('k-len');
 const pv=new THREE.Vector3();let T=0,kpiAcc=1;
-const GOAL=5e6,MAXC=5e4,KEY='vf-fund-v1',$=i=>document.getElementById(i);
-let fund={raised:0,list:[]};try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.raised==='number'&&Array.isArray(v.list))fund=v;}catch(e){}
-if(location.hash==='#demo'&&fund.raised<GOAL-MAXC)fund={raised:GOAL-MAXC,list:[{n:'مستثمرون سابقون',a:GOAL-MAXC}]};
+const GOAL=5e6,MAXC=5e4,KEY='vf-fund-v2',$=i=>document.getElementById(i);
+const API='https://script.google.com/macros/s/AKfycbxL9kTZLTMka2prgbeVSmWTOF14hZQMXoaqJJJkMMwkU4H3h2roX51AOErLbCp4ZaU7/exec';
+let fund={raised:0,count:0},synced=false,sending=false;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.raised==='number')fund={raised:v.raised,count:v.count|0};}catch(e){}
 const saveFund=()=>{try{localStorage.setItem(KEY,JSON.stringify(fund));}catch(e){}};
+async function pull(){if(sending)return;try{const r=await fetch(API,{cache:'no-store'}),d=await r.json();if(typeof d.raised!=='number')return;fund={raised:d.raised,count:d.count|0};if(!synced){synced=true;partied=fund.raised>=GOAL;}saveFund();fundUI();if(fund.raised>=GOAL&&!partied&&inv.hidden)celebrate();}catch(e){}}
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 function lockUI(){const locked=fund.raised<GOAL,s0=photoOn;$('l-left').textContent=usd(GOAL-Math.min(fund.raised,GOAL));if(s0&&s0.form){$('flock').hidden=!locked;$('fpanel').querySelectorAll('form').forEach(f=>{f.hidden=locked||f.id!==s0.form;});}
   ST.forEach(s=>{if(s.form){s.chip.textContent=s.n+(locked?' · مغلق':'');const sm=s.el&&s.el.querySelector('small');if(sm)sm.textContent=locked?'مغلق حتى تشغيل المصنع':s.sub;}});}
 function fundUI(){const r=Math.min(fund.raised,GOAL),left=GOAL-r,pc=r/GOAL*100,done=left<=0;$('f-bal').textContent=usd(r);$('f-left').textContent=usd(left);$('f-bar').style.width=pc+'%';$('f-prog').setAttribute('aria-valuenow',Math.round(pc));
-  $('f-pct').textContent=pc.toLocaleString('en-US',{maximumFractionDigits:1})+'%';$('f-count').textContent=fund.list.length;$('i-left').textContent=usd(left);
+  $('f-pct').textContent=pc.toLocaleString('en-US',{maximumFractionDigits:1})+'%';$('f-count').textContent=fund.count;$('i-left').textContent=usd(left);
   const full=Math.floor(r/MAXC),part=(r%MAXC)/MAXC,se=$('seats');if(!se.children.length)for(let i=0;i<100;i++)se.append(document.createElement('i'));[...se.children].forEach((c,i)=>{c.style.background=i<full?'var(--accent)':i===full&&part>0?`linear-gradient(to left,var(--accent) ${part*100}%,rgba(255,255,255,.13) 0)`:'';});
   const nd=Math.ceil(left/MAXC);$('f-needline').innerHTML=done?'العدد اكتمل: الـ100 حصة اتباعوا':'باقي <b>'+nd+'</b> مستثمر على الأقل · الحصة $50,000 = 1%';$('i-need').textContent=nd;
-  document.body.classList.toggle('funded',done);$('addbtn').hidden=done;$('resetbtn').hidden=!done;const lv=$('live');lv.textContent=done?'الشغل ماشي':'المصنع واقف';lv.classList.toggle('off',!done);lockUI();if(window.__paid!==done){window.__paid=done;drawBoard(done);}}
+  document.body.classList.toggle('funded',done);$('addbtn').hidden=done;$('resetbtn').hidden=true;const lv=$('live');lv.textContent=done?'الشغل ماشي':'المصنع واقف';lv.classList.toggle('off',!done);lockUI();if(window.__paid!==done){window.__paid=done;drawBoard(done);}}
 function receipt(en){const W=1400,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),D='"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif',B='"IBM Plex Sans Arabic",Tahoma,sans-serif',ink='#10161c',ac='#f26a1b';
   const pct=(en.a/GOAL*100).toLocaleString('en-US',{maximumFractionDigits:3}),no='VF-'+String(en.no).padStart(4,'0'),d=new Date(en.d),date=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
   g.fillStyle='#f6f2ea';g.fillRect(0,0,W,H);g.strokeStyle='rgba(16,22,28,.045)';g.lineWidth=1;for(let i=-H;i<W;i+=26){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke();}
@@ -726,13 +728,18 @@ function openInv(){ierr.textContent='';ifields.hidden=false;iok.hidden=true;inv.
 function closeInv(){inv.hidden=true;if(fund.raised>=GOAL&&!partied)celebrate();}
 $('addbtn').onclick=$('addbtn2').onclick=$('addbtn3').onclick=openInv;fi.querySelectorAll('.x').forEach(b=>{b.onclick=closeInv;});inv.addEventListener('click',e=>{if(e.target===inv)closeInv();});addEventListener('keydown',e=>{if(e.key==='Escape'&&!inv.hidden)closeInv();});
 fi.querySelectorAll('.quick button').forEach(b=>{b.onclick=()=>{$('i-amt').value=Math.min(+b.dataset.a,GOAL-fund.raised);};});
-fi.addEventListener('submit',e=>{e.preventDefault();const name=$('i-name').value.trim(),a=Math.floor(Number($('i-amt').value)),left=GOAL-fund.raised;let m='';
+fi.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;const name=$('i-name').value.trim(),a=Math.floor(Number($('i-amt').value)),left=GOAL-fund.raised;let m='';
   if(name.length<2)m='اكتب اسمك.';else if(!(a>=1))m='اكتب المبلغ رقم أكبر من صفر.';else if(a>MAXC)m='الحد الأقصى $50,000 للشخص.';else if(a>left)m='الباقي على المبلغ '+usd(left)+' بس. اكتب مبلغ في حدوده.';
-  ierr.textContent=m;if(m)return;const en={n:name,a,no:fund.list.length+1,d:Date.now()};fund.raised+=a;fund.list.push(en);saveFund();fundUI();lastRc=receipt(en);$('i-rc').src=lastRc.url;
+  ierr.textContent=m;if(m)return;const btn=fi.querySelector('.go');sending=true;btn.disabled=true;btn.textContent='جاري التسجيل…';let d=null;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name,amount:a})});d=await r.json();}catch(err){}
+  sending=false;btn.disabled=false;btn.textContent='إرسال';
+  if(!d){ierr.textContent='ماقدرناش نوصل لخزينة المصنع، فالمبلغ ماتسجلش. اتأكد من النت وجرّب تاني.';return;}
+  if(typeof d.raised==='number'){fund.raised=d.raised;fund.count=d.count|0;saveFund();fundUI();}
+  if(!d.ok){ierr.textContent=d.error==='over'?'الباقي على المبلغ '+usd(GOAL-fund.raised)+' بس. اكتب مبلغ في حدوده.':'البيانات مش مقبولة. راجع الاسم والمبلغ.';return;}
+  const en={n:name,a,no:d.no||fund.count,d:Date.now()};lastRc=receipt(en);$('i-rc').src=lastRc.url;
   $('i-okline').textContent='يا '+name.split(' ')[0]+'، سجلنا '+usd(a)+' في خزينة المصنع.';$('i-pct').textContent=(a/GOAL*100).toLocaleString('en-US',{maximumFractionDigits:3})+'%';fi.reset();ifields.hidden=true;iok.hidden=false;});
 $('i-dl').onclick=()=>{if(!lastRc)return;try{const l=document.createElement('a');l.href=lastRc.url;l.download=lastRc.name;document.body.append(l);l.click();l.remove();}catch(e){}};
-$('resetbtn').onclick=()=>{fund={raised:0,list:[]};saveFund();partied=false;$('party').classList.remove('on');fundUI();};
-let partied=fund.raised>=GOAL;
+let partied=fund.raised>=GOAL;pull();setInterval(pull,30000);
 function celebrate(){partied=true;const pt=$('party');pt.classList.add('on');setTimeout(()=>pt.classList.remove('on'),9000);if(reduce)return;
   const c=$('confetti'),g=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cols=['#f26a1b','#35c98a','#ffd23f','#2f6fb5','#ff5d73','#ffffff'],em=['🎉','🎊','✨','🥳'];
   const P=Array.from({length:190},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.9,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:7+Math.random()*8,h:4+Math.random()*6,c:cols[i%6],e:i%12===0?em[i%4]:null}));

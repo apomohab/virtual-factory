@@ -38,12 +38,76 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #pcap{position:absolute;right:24px;bottom:104px;z-index:1;border-right:4px solid var(--accent);padding-right:14px}
 #pcap b{display:block;font-family:var(--display);font-size:34px;line-height:1.2}
 #pcap span{font-size:16px;color:#d6dde3}
+#fpanel{position:absolute;z-index:2;left:24px;top:50%;transform:translateY(-50%);width:min(410px,calc(100% - 48px));max-height:calc(100% - 230px);overflow:auto;background:rgba(12,17,23,.88);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px;padding:20px;backdrop-filter:blur(14px)}
+#fpanel h2{margin:0;font-family:var(--display);font-size:24px}
+#fpanel .lead{margin:4px 0 14px;font-size:13px;color:var(--mute)}
+#fpanel label{display:block;font-size:13px;margin:10px 0 4px;color:#d6dde3}
+#fpanel input[type=text],#fpanel input[type=email],#fpanel input[type=tel],#fpanel input[type=number],#fpanel select,#fpanel textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font:inherit;font-size:15px}
+#fpanel input:focus-visible,#fpanel select:focus-visible,#fpanel textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#fpanel select option{color:#111}
+#fpanel textarea{resize:vertical}
+#fpanel .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#fpanel .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#fpanel .opt{margin:0;cursor:pointer}
+#fpanel .opt input{position:absolute;opacity:0}
+#fpanel .opt span{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px;color:var(--ink)}
+#fpanel .opt input:checked+span{background:var(--accent);border-color:var(--accent);color:#16100b;font-weight:600}
+#fpanel .opt input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+#fpanel .err{min-height:18px;margin:8px 0 0;font-size:13px;color:#ff8a70}
+#fpanel .go{width:100%;margin-top:6px;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#16100b;font-size:16px;font-weight:600}
+#fpanel .demo{margin:10px 0 0;font-size:11px;color:var(--mute);text-align:center}
+#fpanel .ok{text-align:center;padding:14px 0}
+#fpanel .ok p{font-size:17px;margin:8px 0 16px}
+#fpanel .tick{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#06140d;font-size:30px;line-height:56px;font-weight:700}
+#fpanel .again,#fclose{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px}
+#fclose{display:block;margin:14px auto 0}
+#photo.hasform #pback{display:none}
+#photo.on~#hint{display:none}
+#chips button.act{border-color:var(--accent);color:#ffb48a}
+@media (max-width:760px){#fpanel{left:12px;right:12px;width:auto;top:118px;transform:none;max-height:calc(100% - 290px)}#photo.hasform #pcap{display:none}}
 #pback{position:absolute;left:24px;bottom:108px;z-index:1;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px}
 @media (max-width:760px){#pcap{bottom:190px}#pback{bottom:150px}#pcap b{font-size:26px}}
 </style>
 <div id="photo" aria-live="polite">
   <img id="ph-mohab" alt="مهاب سعيد قاعد على مكتبه قدام الكمبيوتر" src="mohab.jpg">
   <img id="ph-dark" alt="Dark المحاسب بيراجع تقارير مالية على مكتبه" src="dark.jpg">
+  <img id="ph-jobs" alt="مسؤول التوظيف واقف على مكتبه بيراجع الطلبات" src="jobs.jpg">
+  <img id="ph-orders" alt="موظف المبيعات بيسجل طلب على الكمبيوتر وقدامه تقرير" src="orders.jpg">
+  <section id="fpanel" hidden>
+    <form id="f-jobs" novalidate hidden>
+      <div class="fields">
+        <h2>التقديم على وظيفة</h2>
+        <p class="lead">اختار الوظيفة واكتب بياناتك.</p>
+        <div class="opts" role="radiogroup" aria-label="الوظيفة">
+          <label class="opt"><input type="radio" name="role" id="j-role-rep" value="مندوب" checked><span>مندوب</span></label>
+          <label class="opt"><input type="radio" name="role" id="j-role-acc" value="محاسب"><span>محاسب</span></label>
+        </div>
+        <label for="j-name">الاسم</label><input id="j-name" name="name" type="text" autocomplete="name" required data-min="3" placeholder="الاسم بالكامل">
+        <label for="j-email">الإيميل</label><input id="j-email" name="email" type="email" autocomplete="email" required dir="ltr" placeholder="name@example.com">
+        <p class="err" role="alert"></p>
+        <button class="go" type="submit">قدّم على الوظيفة</button>
+        <p class="demo">نسخة عرض: البيانات مش بتتبعت لأي مكان لسه.</p>
+      </div>
+      <div class="ok" hidden><div class="tick">✓</div><h2></h2><p>إدارة المصنع بتتواصل معك.</p><button class="again" type="button">تقديم جديد</button></div>
+    </form>
+    <form id="f-orders" novalidate hidden>
+      <div class="fields">
+        <h2>الطلبات</h2>
+        <p class="lead">اكتب بياناتك وتفاصيل الطلب.</p>
+        <label for="o-name">الاسم</label><input id="o-name" name="name" type="text" autocomplete="name" required data-min="3" placeholder="الاسم أو اسم الشركة">
+        <div class="row"><div><label for="o-phone">رقم الجوال</label><input id="o-phone" name="phone" type="tel" autocomplete="tel" required dir="ltr" placeholder="+966 5x xxx xxxx"></div>
+        <div><label for="o-email">الإيميل</label><input id="o-email" name="email" type="email" autocomplete="email" required dir="ltr" placeholder="name@example.com"></div></div>
+        <div class="row"><div><label for="o-qty">الكمية</label><input id="o-qty" name="qty" type="number" min="1" step="1" required dir="ltr" placeholder="10"></div>
+        <div><label for="o-unit">الوحدة</label><select id="o-unit" name="unit"><option>رول</option><option>طن</option><option>متر</option></select></div></div>
+        <label for="o-text">الطلب</label><textarea id="o-text" name="text" rows="3" required data-min="5" placeholder="مثال: رولات PVDF سماكة 0.3 مم عرض 1.25 م لون أبيض"></textarea>
+        <p class="err" role="alert"></p>
+        <button class="go" type="submit">ابعت الطلب</button>
+        <p class="demo">نسخة عرض: البيانات مش بتتبعت لأي مكان لسه.</p>
+      </div>
+      <div class="ok" hidden><div class="tick">✓</div><h2></h2><p>إدارة المصنع بتتواصل معك.</p><button class="again" type="button">طلب جديد</button></div>
+    </form>
+    <button id="fclose" type="button">رجوع للمصنع</button>
+  </section>
   <div id="pcap"><b id="pname"></b><span id="psub"></span></div>
   <button id="pback" type="button">رجوع لصالة المصنع</button>
 </div>
@@ -403,7 +467,7 @@ const fill=new THREE.DirectionalLight(0xa9c1de,.55);fill.position.set(12,9,22);s
 
 /* ---------- المحطات والكاميرا ---------- */
 const ST=[
- {n:'الصالة كلها',pos:[0,7.2,24],tgt:[0,2.2,0]},
+ {n:'المصنع كامل',pos:[0,7.2,24],tgt:[0,2.2,0]},
  {n:'المخزن',sub:'مواد خام',a:[-25.5,6.6,-7.6],pos:[-17,3.2,2.5],tgt:[-25,2.4,-7]},
  {n:'فك الرول',sub:'كويل ألمنيوم خام',a:[-18,3.1,0],pos:[-14.2,2.5,5.4],tgt:[-17.6,1.5,0]},
  {n:'المعالجة',sub:'تنظيف وتجهيز السطح',a:[-12.6,3.6,0],pos:[-9.6,2.7,5.6],tgt:[-12.4,1.6,0]},
@@ -413,32 +477,47 @@ const ST=[
  {n:'لف الرولات',sub:'رول مطلي جاهز',a:[18,3.1,0],pos:[14.8,2.3,4.6],tgt:[18,1.5,0]},
  {n:'بوابة الشحن',sub:'رولات جاهزة',a:[24,5.5,-10],pos:[16.5,3.2,7.5],tgt:[24,1.6,-3]},
  {n:'مهاب سعيد',sub:'مدير المصنع',c:'مكتب الإدارة',ph:'ph-mohab',a:[13.9,6.25,-8.6],pos:[15.45,5.72,-7.2],tgt:[13.95,5.42,-8.6]},
- {n:'Dark',sub:'المحاسب',c:'Dark',ph:'ph-dark',a:[2.2,6.25,-8.6],pos:[0.6,5.72,-7.2],tgt:[2.15,5.42,-8.6]}
+ {n:'Dark',sub:'المحاسب',c:'Dark',ph:'ph-dark',a:[2.2,6.25,-8.6],pos:[0.6,5.72,-7.2],tgt:[2.15,5.42,-8.6]},
+ {n:'التقديم على وظيفة',sub:'قسم التوظيف',ph:'ph-jobs',form:'f-jobs',pos:[8,5.6,3],tgt:[8,5.7,-8]},
+ {n:'الطلبات',sub:'قسم المبيعات',ph:'ph-orders',form:'f-orders',pos:[16.5,3.2,7.5],tgt:[24,1.6,-3]}
 ];
 const V=a=>new THREE.Vector3(...a);ST.forEach(s=>{s.P=V(s.pos);s.T=V(s.tgt);});
 const labelsEl=document.getElementById('labels'),chipsEl=document.getElementById('chips');
-ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.c||s.n;b.setAttribute('aria-pressed','false');b.onclick=()=>go(i,true);chipsEl.append(b);s.chip=b;
+ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.c||s.n;b.setAttribute('aria-pressed','false');if(s.form)b.className='act';b.onclick=()=>go(i,true);chipsEl.append(b);s.chip=b;
   if(s.a){const d=document.createElement('div');d.className='lb';d.textContent=s.n;if(s.sub){const m=document.createElement('small');m.textContent=s.sub;d.append(m);}labelsEl.append(d);s.el=d;s.A=V(s.a);}});
 
+ST.filter(s=>s.form).reverse().forEach(s=>chipsEl.insertBefore(s.chip,chipsEl.children[1]));
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.maxPolarAngle=PI*.495;controls.minDistance=2;controls.maxDistance=42;controls.target.copy(ST[0].T);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let touring=!reduce,idx=0,segT=2.6,fromP=camera.position.clone(),fromT=ST[0].T.clone();const curT=ST[0].T.clone();
 const MOVE=2.6,HOLD=6;const tourBtn=document.getElementById('tour');
 function setTour(v){touring=v;tourBtn.textContent=v?'إيقاف الجولة':'تشغيل الجولة';}
 const photoEl=document.getElementById('photo');let photoOn=null;
-function photo(s){if(photoOn===s)return;photoOn=s;photoEl.classList.toggle('on',!!s);labelsEl.style.visibility=s?'hidden':'';photoEl.querySelectorAll('img').forEach(im=>im.classList.toggle('on',!!s&&im.id===s.ph));if(s){document.getElementById('pname').textContent=s.n;document.getElementById('psub').textContent=s.sub+' · شركة سعيد شعبان لطلاء الألمنيوم';}}
-document.getElementById('pback').onclick=()=>go(0,true);
-function go(i,manual){photo(null);fromP.copy(camera.position);fromT.copy(curT);idx=i;segT=0;ST.forEach((s,k)=>s.chip.setAttribute('aria-pressed',k===i));chipsEl.scrollLeft=ST[i].chip.offsetLeft-chipsEl.clientWidth/2+ST[i].chip.offsetWidth/2;if(manual)moving=true;}
+function photo(s){if(photoOn===s)return;photoOn=s;photoEl.classList.toggle('on',!!s);labelsEl.style.visibility=s?'hidden':'';photoEl.querySelectorAll('img').forEach(im=>im.classList.toggle('on',!!s&&im.id===s.ph));const fp=document.getElementById('fpanel');fp.hidden=!(s&&s.form);photoEl.classList.toggle('hasform',!!(s&&s.form));fp.querySelectorAll('form').forEach(f=>f.hidden=!s||f.id!==s.form);if(s){document.getElementById('pname').textContent=s.n;document.getElementById('psub').textContent=s.sub+' · شركة سعيد شعبان لطلاء الألمنيوم';}}
+document.getElementById('pback').onclick=()=>go(0,true);document.getElementById('fclose').onclick=()=>go(0,true);
+const nextIdx=()=>{let j=idx;do{j=(j+1)%ST.length}while(ST[j].form);return j;};
+document.querySelectorAll('#fpanel form').forEach(f=>{const err=f.querySelector('.err'),fields=f.querySelector('.fields'),ok=f.querySelector('.ok');
+  f.addEventListener('submit',e=>{e.preventDefault();const v=n=>((f.elements[n]||{}).value||'').trim();let m='';
+    if(v('name').length<3)m='اكتب الاسم بالكامل.';
+    else if(f.elements.phone&&!/^\+?[0-9\s-]{8,16}$/.test(v('phone')))m='رقم الجوال مش صحيح. اكتبه بالأرقام، مثال: 0551234567';
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))m='الإيميل مش صحيح. مثال: name@example.com';
+    else if(f.elements.qty&&!(Number(v('qty'))>=1))m='اكتب الكمية رقم أكبر من صفر.';
+    else if(f.elements.text&&v('text').length<5)m='اكتب تفاصيل الطلب.';
+    err.textContent=m;if(m)return;
+    ok.querySelector('h2').textContent=(f.id==='f-jobs'?'تم استلام تقديمك على وظيفة '+v('role')+' يا ':'تم استلام طلبك يا ')+v('name').split(' ')[0];
+    f.reset();fields.hidden=true;ok.hidden=false;});
+  f.querySelector('.again').onclick=()=>{ok.hidden=true;fields.hidden=false;err.textContent='';};});
+function go(i,manual){photo(null);if(manual&&ST[i].form)setTour(false);fromP.copy(camera.position);fromT.copy(curT);idx=i;segT=0;ST.forEach((s,k)=>s.chip.setAttribute('aria-pressed',k===i));chipsEl.scrollLeft=ST[i].chip.offsetLeft-chipsEl.clientWidth/2+ST[i].chip.offsetWidth/2;if(manual)moving=true;}
 let moving=false;
 controls.addEventListener('start',()=>{setTour(false);moving=false;photo(null);});
-tourBtn.onclick=()=>{setTour(!touring);if(touring)go((idx+1)%ST.length);};
+tourBtn.onclick=()=>{setTour(!touring);if(touring)go(nextIdx());};
 setTour(touring);ST[0].chip.setAttribute('aria-pressed','true');
 const ease=k=>k*k*(3-2*k),tmp=new THREE.Vector3();
 function camUpdate(dt){
   if(touring||moving){segT+=dt;const s=ST[idx];
     if(segT<MOVE){const k=ease(segT/MOVE);camera.position.lerpVectors(fromP,s.P,k);curT.lerpVectors(fromT,s.T,k);}
     else{const a=(segT-MOVE)*.02;tmp.copy(s.P).sub(s.T).applyAxisAngle(THREE.Object3D.DEFAULT_UP,a);camera.position.copy(s.T).add(tmp);curT.copy(s.T);if(s.ph)photo(s);if(moving&&!touring)moving=false;
-      if(touring&&segT>MOVE+HOLD)go((idx+1)%ST.length);}
+      if(touring&&segT>MOVE+HOLD)go(nextIdx());}
     controls.target.copy(curT);camera.lookAt(curT);}
   else{controls.update();curT.copy(controls.target);}
 }
@@ -475,5 +554,6 @@ window.__shot=(i,t=3)=>{setTour(false);moving=false;const s=ST[i];camera.positio
 tick(0.016);document.getElementById('load').classList.add('done');
 if(!window.__NOLOOP)requestAnimationFrame(t=>{last=t;loop(t);});
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -624,6 +624,7 @@ ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.te
   if(s.a){const d=document.createElement('div');d.className='lb';d.textContent=s.n;if(s.sub){const m=document.createElement('small');m.textContent=s.sub;d.append(m);}labelsEl.append(d);s.el=d;s.A=V(s.a);}});
 
 ST.filter(s=>s.form).reverse().forEach(s=>chipsEl.insertBefore(s.chip,chipsEl.children[1]));
+[ST[10],ST[9]].forEach(s=>chipsEl.insertBefore(s.chip,chipsEl.children[1]));
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.maxPolarAngle=PI*.495;controls.minDistance=2;controls.maxDistance=42;controls.target.copy(ST[0].T);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let touring=!reduce,idx=0,segT=2.6,fromP=camera.position.clone(),fromT=ST[0].T.clone();const curT=ST[0].T.clone();

@@ -144,6 +144,8 @@ body.funded #need{display:none}
 body:not(.funded) #hint{display:none}
 #inv{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(3,6,9,.72);backdrop-filter:blur(4px);padding:16px}
 #inv[hidden]{display:none}
+#inv img{display:block;width:100%;border-radius:10px;margin:12px 0 4px;border:1px solid var(--line)}
+#inv form:has(.ok:not([hidden])){width:min(560px,100%)}
 #inv form{width:min(420px,100%);max-height:100%;overflow:auto;background:#10161d;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:16px;padding:22px}
 #inv h2{margin:0;font-family:var(--display);font-size:24px}
 #inv .lead{margin:4px 0 12px;font-size:13px;color:var(--mute)}
@@ -197,7 +199,7 @@ body:not(.funded) #hint{display:none}
       <p class="demo">محاكاة: مفيش فلوس حقيقية بتتحول ولا ملكية فعلية.</p>
       <button class="x" type="button">إلغاء</button>
     </div>
-    <div class="ok" hidden><div class="tick">✓</div><h2>تم تسجيل مبلغ استثمارك</h2><p id="i-okline"></p><p>نسبتك من المصنع</p><div class="pct" id="i-pct"></div><p class="demo">محاكاة: النسبة دي للعرض بس.</p><button class="x" type="button">تمام</button></div>
+    <div class="ok" hidden><div class="tick">✓</div><h2>تم تسجيل مبلغ استثمارك</h2><p id="i-okline"></p><p>نسبتك من المصنع</p><div class="pct" id="i-pct"></div><img id="i-rc" alt="إيصال الاستثمار (محاكاة)"><button class="go" id="i-dl" type="button">تحميل الإيصال على الجهاز</button><p class="demo" id="i-dlhint">لو التحميل ماشتغلش: اضغط مطولاً على صورة الإيصال واختار حفظ الصورة.</p><button class="x" type="button">تمام</button></div>
   </form>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -614,6 +616,24 @@ const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 function fundUI(){const r=Math.min(fund.raised,GOAL),left=GOAL-r,pc=r/GOAL*100,done=left<=0;$('f-bal').textContent=usd(r);$('f-left').textContent=usd(left);$('f-bar').style.width=pc+'%';$('f-prog').setAttribute('aria-valuenow',Math.round(pc));
   $('f-pct').textContent=pc.toLocaleString('en-US',{maximumFractionDigits:1})+'%';$('f-count').textContent=fund.list.length;$('i-left').textContent=usd(left);
   document.body.classList.toggle('funded',done);$('addbtn').hidden=done;$('resetbtn').hidden=!done;const lv=$('live');lv.textContent=done?'الشغل ماشي':'المصنع واقف';lv.classList.toggle('off',!done);}
+function receipt(en){const W=1400,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),D='"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif',B='"IBM Plex Sans Arabic",Tahoma,sans-serif',ink='#10161c',ac='#f26a1b';
+  const pct=(en.a/GOAL*100).toLocaleString('en-US',{maximumFractionDigits:3}),no='VF-'+String(en.no).padStart(4,'0'),d=new Date(en.d),date=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
+  g.fillStyle='#f6f2ea';g.fillRect(0,0,W,H);g.strokeStyle='rgba(16,22,28,.045)';g.lineWidth=1;for(let i=-H;i<W;i+=26){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke();}
+  g.strokeStyle='rgba(16,22,28,.25)';g.lineWidth=2;g.strokeRect(26,204,W-52,H-294);g.strokeStyle=ac;g.lineWidth=1;g.strokeRect(34,212,W-68,H-310);
+  g.fillStyle=ink;g.fillRect(0,0,W,170);g.fillStyle=ac;g.fillRect(0,170,W,8);drawLogo(g,W-130,85,60,'#f3f5f7',ac);
+  g.textBaseline='middle';g.direction='rtl';g.textAlign='right';g.fillStyle='#f3f5f7';g.font='700 46px '+D;g.fillText('شركة سعيد شعبان لطلاء الألمنيوم',W-230,68);g.font='400 24px '+B;g.fillStyle='#aeb9c4';g.fillText('المصنع الافتراضي · خزينة المصنع',W-230,120);
+  g.direction='ltr';g.textAlign='left';g.font='600 26px '+B;g.fillStyle='#f3f5f7';g.fillText('No. '+no,60,68);g.font='400 24px '+B;g.fillStyle='#aeb9c4';g.fillText(date,60,112);
+  g.save();g.translate(W/2,H/2+50);g.rotate(-.33);g.globalAlpha=.07;g.fillStyle=ink;g.font='700 300px '+D;g.direction='rtl';g.textAlign='center';g.fillText('محاكاة',0,0);g.restore();
+  g.direction='rtl';g.textAlign='center';g.fillStyle=ink;g.font='700 66px '+D;g.fillText('إيصال استثمار',W/2+70,275);
+  g.fillStyle=ac;g.beginPath();if(g.roundRect)g.roundRect(W/2-350,252,150,46,23);else g.rect(W/2-350,252,150,46);g.fill();g.fillStyle='#fff';g.font='600 26px '+B;g.fillText('محاكاة',W/2-275,276);
+  const rows=[['سجّل السيد / السيدة',en.n],['مبلغاً افتراضياً قدره',usd(en.a)+' دولار أمريكي'],['للاستثمار في','شركة سعيد شعبان لطلاء الألمنيوم'],['مقابل حصة افتراضية قدرها',pct+'% من المصنع']];
+  rows.forEach((r,i)=>{const y=395+i*84;g.textAlign='right';g.fillStyle='#5b6672';g.font='400 27px '+B;g.fillText(r[0],W-90,y);g.fillStyle=i===1||i===3?'#b4480c':ink;g.font='700 38px '+B;g.fillText(r[1],W-430,y);
+    g.strokeStyle='rgba(16,22,28,.35)';g.lineWidth=1.5;g.lineCap='butt';g.setLineDash([3,6]);g.beginPath();g.moveTo(330,y+30);g.lineTo(W-430,y+30);g.stroke();g.setLineDash([]);});
+  g.save();g.translate(190,560);g.rotate(-.2);g.strokeStyle=ac;g.globalAlpha=.85;g.lineWidth=5;g.beginPath();g.arc(0,0,92,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.arc(0,0,80,0,7);g.stroke();drawLogo(g,0,-22,34,ac,ac);g.fillStyle=ac;g.textAlign='center';g.font='700 24px '+D;g.fillText('خزينة المصنع',0,28);g.font='600 17px '+B;g.fillText('محاكاة',0,56);g.restore();
+  g.strokeStyle='rgba(16,22,28,.5)';g.lineWidth=1.5;g.beginPath();g.moveTo(W-360,735);g.lineTo(W-90,735);g.stroke();g.fillStyle='#5b6672';g.textAlign='center';g.font='400 22px '+B;g.fillText('إدارة المصنع',W-225,762);
+  g.fillStyle=ink;g.fillRect(0,H-64,W,64);g.fillStyle='#f3f5f7';g.font='400 23px '+B;g.textAlign='center';g.fillText('مستند محاكاة: لا يثبت استلام أموال ولا يمنح حصة ملكية حقيقية.',W/2,H-32);
+  return {url:c.toDataURL('image/png'),name:'investment-receipt-'+no+'.png'};}
+let lastRc=null;
 const inv=$('inv'),fi=$('f-inv'),ierr=fi.querySelector('.err'),ifields=fi.querySelector('.fields'),iok=fi.querySelector('.ok');
 function openInv(){ierr.textContent='';ifields.hidden=false;iok.hidden=true;inv.hidden=false;setTour(false);$('i-name').focus();}
 function closeInv(){inv.hidden=true;if(fund.raised>=GOAL&&!partied)celebrate();}
@@ -621,8 +641,9 @@ $('addbtn').onclick=$('addbtn2').onclick=openInv;fi.querySelectorAll('.x').forEa
 fi.querySelectorAll('.quick button').forEach(b=>{b.onclick=()=>{$('i-amt').value=Math.min(+b.dataset.a,GOAL-fund.raised);};});
 fi.addEventListener('submit',e=>{e.preventDefault();const name=$('i-name').value.trim(),a=Math.floor(Number($('i-amt').value)),left=GOAL-fund.raised;let m='';
   if(name.length<2)m='اكتب اسمك.';else if(!(a>=1))m='اكتب المبلغ رقم أكبر من صفر.';else if(a>MAXC)m='الحد الأقصى $50,000 للشخص.';else if(a>left)m='الباقي على المبلغ '+usd(left)+' بس. اكتب مبلغ في حدوده.';
-  ierr.textContent=m;if(m)return;fund.raised+=a;fund.list.push({n:name,a});saveFund();fundUI();
+  ierr.textContent=m;if(m)return;const en={n:name,a,no:fund.list.length+1,d:Date.now()};fund.raised+=a;fund.list.push(en);saveFund();fundUI();lastRc=receipt(en);$('i-rc').src=lastRc.url;
   $('i-okline').textContent='يا '+name.split(' ')[0]+'، سجلنا '+usd(a)+' في خزينة المصنع.';$('i-pct').textContent=(a/GOAL*100).toLocaleString('en-US',{maximumFractionDigits:3})+'%';fi.reset();ifields.hidden=true;iok.hidden=false;});
+$('i-dl').onclick=()=>{if(!lastRc)return;try{const l=document.createElement('a');l.href=lastRc.url;l.download=lastRc.name;document.body.append(l);l.click();l.remove();}catch(e){}};
 $('resetbtn').onclick=()=>{fund={raised:0,list:[]};saveFund();partied=false;$('party').classList.remove('on');fundUI();};
 let partied=fund.raised>=GOAL;
 function celebrate(){partied=true;const pt=$('party');pt.classList.add('on');setTimeout(()=>pt.classList.remove('on'),9000);if(reduce)return;

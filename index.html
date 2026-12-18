@@ -495,6 +495,8 @@ const STY={
  mohab:{sk:0xc48d66,skin:'#c48d66',hair:'#17120e',eye:'#4a2c17',lip:'#9a5348',beard:.62,brow:1.15,smile:5},
  sales:{sk:0xb9825c,skin:'#b9825c',hair:'#120e0b',eye:'#3a2412',lip:'#94504a',beard:.32,brow:1.05,smile:4},
  hr:{sk:0xcd9a72,skin:'#cd9a72',hair:'#1c1410',eye:'#4a2c17',lip:'#a05a50',beard:.5,brow:1,smile:8},
+ m1:{sk:0xa9744f,skin:'#a9744f',hair:'#0f0c0a',eye:'#2e1c0f',lip:'#8a4a40',beard:.55,brow:1.1,smile:3},
+ m2:{sk:0xdbb08e,skin:'#dbb08e',hair:'#3a2a1c',eye:'#4d5a6a',lip:'#b06a60',beard:.06,brow:.85,smile:5},
  dark:{sk:0xd0a17c,skin:'#d0a17c',hair:'#2a1c12',eye:'#3b4a3a',lip:'#a8625a',beard:.1,brow:.9,smile:2}};
 function faceDesign(st){return cv(1024,512,(g,w,h)=>{const X=256,R=()=>rnd();g.fillStyle=st.skin;g.fillRect(0,0,w,h);
   let gr=g.createRadialGradient(X,205,20,X,245,255);gr.addColorStop(0,'rgba(255,236,214,.26)');gr.addColorStop(.55,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(70,30,14,.26)');g.fillStyle=gr;g.fillRect(0,0,512,h);
@@ -583,6 +585,41 @@ const acct=place(human({cloth:0x3a3f46,legs:0x22262b,skin:STY.dark.sk,face:'dark
 place(human({cloth:0x5f86b8,legs:0x232a36,skin:STY.sales.sk,face:'sales',hair:0x120e0b}),seatS,-8.6,PI/2,'sit').position.y=4.17;
 place(human({cloth:0xe6e9ec,legs:0x2a2f38,skin:STY.hr.sk,face:'hr',hair:0x1c1410}),seatH,-8.6,-PI/2,'sit').position.y=4.17;
 
+// غرفة الاجتماعات: 50 موظف حوالين ترابيزة واحدة تحت المكاتب
+const meet=[];
+{const cx=3.5,zc=-8.6,N=24,sp=.66,x0=cx-(N-1)*sp/2,zf=-6.6,L=N*sp+.7;
+ const fl=B(23,.02,3.9,M(0x243247,0,.95),4,.012,-8.55);fl.castShadow=false;
+ B(L,.07,1.3,M(0x6b4a2c,.05,.45),cx,.76,zc);B(L-1.2,.66,.5,M(0x2a1d12,0,.8),cx,.38,zc);
+ const gl=new THREE.Mesh(new THREE.PlaneGeometry(23,4.1),new THREE.MeshStandardMaterial({color:0xa9d6e6,transparent:true,opacity:.13,roughness:.04,metalness:.2,side:THREE.DoubleSide}));gl.position.set(4,2.1,zf);scene.add(gl);
+ for(let x=-7.5;x<=15.5;x+=2.3){const ml=B(.07,4.1,.07,mDark,x,2.1,zf);ml.castShadow=false;}
+ const tp=sign('غرفة الاجتماعات · مناقشة ميزانية المصنع','#10161c','#f3f5f7',1536,180,'800 84px "Cairo",Tahoma,sans-serif');B(7.2,.84,.06,mOrange,cx,3.72,zf-.02);
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(7,.7),new THREE.MeshStandardMaterial({map:tp,emissive:0xffffff,emissiveMap:tp,emissiveIntensity:.75}));pl.material.userData.keep=1;pl.position.set(cx,3.72,zf+.02);scene.add(pl);
+ const scr=cv(1024,576,(g,w,h)=>{const F='"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif';g.fillStyle='#0f1620';g.fillRect(0,0,w,h);g.fillStyle='#f26a1b';g.fillRect(0,0,w,10);g.direction='rtl';g.textAlign='right';g.textBaseline='middle';g.fillStyle='#f3f5f7';g.font='800 58px '+F;g.fillText('مناقشة ميزانية المصنع',w-40,62);
+   g.fillStyle='#35c98a';g.font='800 50px '+F;g.textAlign='left';g.direction='ltr';g.fillText('$5,000,000',40,62);g.direction='rtl';g.fillStyle='#9aa7b3';g.font='500 24px '+F;g.textAlign='right';g.fillText('توزيع مقترح للنقاش',w-40,116);
+   [['خامات وألمنيوم',40,'#f26a1b'],['رواتب العمال',25,'#35c98a'],['سداد الديون',20,'#ff5d73'],['صيانة وكهرباء',10,'#2f8fd6'],['احتياطي',5,'#ffd23f']].forEach((r,i)=>{const y=180+i*78;g.fillStyle='#f3f5f7';g.font='700 34px '+F;g.textAlign='right';g.fillText(r[0],w-40,y);g.fillStyle='rgba(255,255,255,.1)';g.fillRect(40,y-18,620,36);g.fillStyle=r[2];g.fillRect(40+620*(1-r[1]/40*.98),y-18,620*r[1]/40*.98,36);g.fillStyle='#f3f5f7';g.textAlign='left';g.direction='ltr';g.font='800 30px '+F;g.fillText(r[1]+'%',680,y);g.direction='rtl';});});
+ B(.12,2.5,3.7,mDark,13.3,2.15,zc);const sm=new THREE.Mesh(new THREE.PlaneGeometry(3.5,1.97),new THREE.MeshStandardMaterial({map:scr,emissive:0xffffff,emissiveMap:scr,emissiveIntensity:1,roughness:.4}));sm.material.userData.keep=1;sm.rotation.y=-PI/2;sm.position.set(13.23,2.25,zc);scene.add(sm);
+ for(const lx of[-1.5,8.5]){const l=new THREE.PointLight(0xffe6c4,11,11,2);l.position.set(lx,3.5,zc);l.userData.keep=.85;scene.add(l);const pn=B(2.4,.05,.5,new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff0d2,emissiveIntensity:2.6}),lx,4.12,zc);pn.material.userData.keep=.85;pn.castShadow=false;}
+ const seats=[];for(let i=0;i<N;i++){seats.push([x0+i*sp,zc+1.05,PI]);seats.push([x0+i*sp,zc-1.05,0]);}seats.push([x0-1.05,zc,PI/2]);
+ const im=(geo,mat)=>{const m=new THREE.InstancedMesh(geo,mat,seats.length);scene.add(m);return m;},chS=im(new THREE.BoxGeometry(.46,.07,.46),mDark),chB=im(new THREE.BoxGeometry(.44,.62,.07),mDark),pap=im(new THREE.BoxGeometry(.21,.004,.3),M(0xf6f4ee,0,.85)),o=new THREE.Object3D();
+ const gT=new THREE.CapsuleGeometry(.16,.3,5,14),gP=new THREE.SphereGeometry(1,12,8),gH=new THREE.SphereGeometry(.105,24,18),gHr=new THREE.SphereGeometry(.1085,20,10,0,PI*2,0,PI*.34),gU=new THREE.CapsuleGeometry(.05,.2,3,8),gF=new THREE.CapsuleGeometry(.043,.19,3,8),gHd=new THREE.SphereGeometry(.044,8,6);
+ const keys=['mohab','hr','sales','dark','m1','m2'],fm={},skm={},hrm={},suits=[0x1c2b45,0x3a3f46,0x5f86b8,0xe6e9ec,0x2f4a3a,0x5a3a2a,0x6b7280,0x7a2f3a].map(c=>M(c,0,.85));
+ keys.forEach(k=>{const t=faceDesign(STY[k]);fm[k]=new THREE.MeshStandardMaterial({map:t,roughness:.62,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.28});fm[k].userData.keep=1;skm[k]=M(STY[k].sk,0,.62);hrm[k]=M(new THREE.Color(STY[k].hair).getHex(),.05,.85);});
+ seats.forEach((st,i)=>{const [x,z,ry]=st,fx=Math.sin(ry),fz=Math.cos(ry);
+   o.position.set(x,.465,z);o.rotation.set(0,ry,0);o.updateMatrix();chS.setMatrixAt(i,o.matrix);o.position.set(x-fx*.25,.82,z-fz*.25);o.updateMatrix();chB.setMatrixAt(i,o.matrix);
+   o.position.set(x+fx*.62,.80,z+fz*.62);o.rotation.set(0,ry+(rnd()-.5)*.7,0);o.updateMatrix();pap.setMatrixAt(i,o.matrix);
+   const k=keys[(i*5+(i>>2))%6],cl=suits[(i*3+(i>>1))%8],g=new THREE.Group(),body=new THREE.Group();g.position.set(x,-.43,z);g.rotation.y=ry;g.add(body);scene.add(g);
+   const add=(geo,mat,px,py,pz,par=body)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz);par.add(m);return m;};
+   add(gP,cl,0,.96,0).scale.set(.185,.13,.125);add(gT,cl,0,1.22,0).scale.set(1.12,1,.72);add(gH,fm[k],0,1.63,0).scale.set(.92,1.12,1);add(gHr,hrm[k],0,1.634,-.004).scale.set(.935,1.17,1.03);
+   const J={};for(const s of[1,-1]){const sh=new THREE.Group();sh.position.set(s*.225,1.43,0);body.add(sh);add(gU,cl,0,-.14,0,sh);const el=new THREE.Group();el.position.y=-.28;sh.add(el);add(gF,cl,0,-.125,0,el);add(gHd,skm[k],0,-.27,0,el);J[s>0?'L':'R']=[sh,el];}
+   meet.push({body,J,ph:i*1.37,a:0,side:i%2});});
+}
+function meetTick(t){for(const m of meet){const tl=Math.sin(t*.5+m.ph*7.3)+Math.sin(t*.23+m.ph*3.1)>1.05?1:0;m.a+=(tl-m.a)*.08;const a=m.a,c=cheer,wv=Math.sin(t*6+m.ph)*.25;
+   m.body.rotation.y=Math.sin(t*.4+m.ph)*.2*(1-c);m.body.rotation.x=(.1+Math.sin(t*.9+m.ph)*.035+a*.06)*(1-c);
+   const R=m.J.R,Lr=m.J.L,mix=(u,v,k)=>u+(v-u)*k;
+   R[0].rotation.x=mix(mix(-.78,-1.35+wv,a),-2.85+wv,c);R[1].rotation.x=mix(mix(-.82,-1.15,a),-.2,c);R[0].rotation.z=-.3*c;
+   Lr[0].rotation.x=mix(mix(-.78,-.9,a*.4),-2.85-wv,c);Lr[1].rotation.x=mix(-.82,-.2,c);Lr[0].rotation.z=.3*c;}}
+place(human({cloth:0x1c2b45,legs:0x1c2b45,skin:STY.m1.sk,face:'m1',shirt:true,tie:0x7a1f2b,hair:0x0f0c0a}),12.55,-7.9,-PI/2-.5,'operate');
+
 // كلارك
 const lift=new THREE.Group();scene.add(lift);
 {B(1.1,.55,1.9,mYellow,0,.6,0,lift);B(1.05,.5,.7,mDark,0,.75,-.75,lift);for(const sx of[-.5,.5])for(const sz of[-.75,.55]){B(.05,1.25,.05,mDark,sx,1.5,sz,lift);}B(1.1,.05,1.4,mDark,0,2.13,-.1,lift);
@@ -633,7 +670,8 @@ const ST=[
  {n:'مهاب سعيد',sub:'مدير المصنع',c:'مكتب الإدارة',a:[13.9,6.25,-8.6],pos:[15.45,5.72,-7.2],tgt:[13.95,5.42,-8.6]},
  {n:'المحاسب',sub:'قسم الحسابات',c:'المحاسب',a:[2.2,6.25,-8.6],pos:[0.6,5.72,-7.2],tgt:[2.15,5.42,-8.6]},
  {n:'التقديم على وظيفة',sub:'قسم التوظيف',form:'f-jobs',a:[-5.78,6.25,-8.6],pos:[-7.4,5.72,-7.2],tgt:[-5.85,5.42,-8.6]},
- {n:'الطلبات',sub:'قسم المبيعات',form:'f-orders',a:[-2.12,6.25,-8.6],pos:[-.55,5.72,-7.2],tgt:[-2.05,5.42,-8.6]}
+ {n:'الطلبات',sub:'قسم المبيعات',form:'f-orders',a:[-2.12,6.25,-8.6],pos:[-.55,5.72,-7.2],tgt:[-2.05,5.42,-8.6]},
+ {n:'غرفة الاجتماعات',sub:'مناقشة ميزانية المصنع',a:[3.5,3.1,-8.6],pos:[-6.6,2.75,-7.55],tgt:[4.5,1.05,-8.75]}
 ];
 const V=a=>new THREE.Vector3(...a);ST.forEach(s=>{s.P=V(s.pos);s.T=V(s.tgt);});
 const labelsEl=document.getElementById('labels'),chipsEl=document.getElementById('chips');
@@ -641,7 +679,7 @@ ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.te
   if(s.a){const d=document.createElement('div');d.className='lb';d.textContent=s.n;if(s.sub){const m=document.createElement('small');m.textContent=s.sub;d.append(m);}labelsEl.append(d);s.el=d;s.A=V(s.a);}});
 
 ST.filter(s=>s.form).reverse().forEach(s=>chipsEl.insertBefore(s.chip,chipsEl.children[1]));
-[ST[10],ST[9]].forEach(s=>chipsEl.insertBefore(s.chip,chipsEl.children[1]));
+[ST[13],ST[10],ST[9]].forEach(s=>chipsEl.insertBefore(s.chip,chipsEl.children[1]));
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.maxPolarAngle=PI*.495;controls.minDistance=2;controls.maxDistance=42;controls.target.copy(ST[0].T);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let touring=!reduce,idx=0,segT=2.6,fromP=camera.position.clone(),fromT=ST[0].T.clone();const curT=ST[0].T.clone();
@@ -751,7 +789,7 @@ window.__look=(p,t)=>{setTour(false);moving=false;camera.position.set(...p);curT
 function tick(dt){T+=dt;const tg=fund.raised>=GOAL?1:0;if(power<0){power=tg;applyPower(power);}else if(power!==tg){power=Math.max(0,Math.min(1,power+(tg>power?1:-1)*dt/3.5));applyPower(power);}
   run+=dt*power;for(const s of spins)s.rotation.y-=dt*.8*power;for(const f of fans)f.rotation.y+=dt*9*power;
   texStrip.offset.x-=dt*.25*power;texStripRaw.offset.x-=dt*.25*power;
-  cheer+=((T<cheerUntil?1:0)-cheer)*Math.min(1,dt*3);poseAll(T,dt);camUpdate(dt);
+  cheer+=((T<cheerUntil?1:0)-cheer)*Math.min(1,dt*3);poseAll(T,dt);meetTick(T);camUpdate(dt);
   kpiAcc+=dt;if(kpiAcc>.5){kpiAcc=0;kS.textContent=((45+Math.sin(T*.3)*.6)*power).toFixed(power>0?1:0);kT.textContent=Math.round(24+(217+Math.sin(T*.5)*2)*power)+'°';kL.textContent=Math.round(run*.75).toLocaleString('en-US');}
   composer.render();
   const w=innerWidth,h=innerHeight;

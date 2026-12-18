@@ -232,7 +232,7 @@ body:not(.funded) #hint{display:none}
   </form>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<div id="party" role="status"><b>المصنع رجع يشتغل من تاني 🎉</b><span>المبلغ اتجمع بالكامل. النور نوّر والعمال رجعوا للخط.</span></div>
+<div id="party" role="status"><b>المصنع رجع يشتغل من تاني 🎉</b><span id="party-sub">المبلغ اتجمع بالكامل. النور نوّر والعمال فرحانين.</span></div>
 
 <style>
 #dock{bottom:16px;left:16px;right:16px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -592,7 +592,7 @@ const lift=new THREE.Group();scene.add(lift);
  const d=worker(8,0xf26a1b,0xf2b705);scene.remove(d);people.pop();lift.add(d);d.position.set(0,.38,-.25);const j=d.userData.J;for(const k of['L','R']){j['hp'+k].rotation.x=-1.45;j['kn'+k].rotation.x=1.4;j['sh'+k].rotation.x=-.9;j['el'+k].rotation.x=-.6;}
  lift.rotation.y=PI/2;lift.position.set(14,0,10);}
 
-let power=-1,run=0;const WP=[-1.25,-2.25,-.5,0,.1,.05];window.__wp=v=>{WP.splice(0,6,...v);};
+let power=-1,run=0,cheer=0,cheerUntil=0;window.__cheer=()=>{cheer=1;cheerUntil=1e9;};const WP=[-1.25,-2.25,-.5,0,.1,.05];window.__wp=v=>{WP.splice(0,6,...v);};
 function poseAll(t,dt){
   for(const p of people){const {J,body,pose,ph}=p.userData;const s=Math.sin(t*1.3+ph),s2=Math.sin(t*.7+ph);
     if(pose!=='sit'){for(const k in J)J[k].rotation.set(0,0,0);body.rotation.set(0,0,0);body.position.y=0;}
@@ -600,11 +600,12 @@ function poseAll(t,dt){
       J.shL.rotation.x=a*.4;J.shR.rotation.x=-a*.4;J.elL.rotation.x=J.elR.rotation.x=-.3;body.position.y=Math.abs(Math.cos(q))*.025-.02;}
     else if(pose==='operate'){J.shL.rotation.x=-.95+s*.18;J.elL.rotation.x=-.75-s*.2;J.shR.rotation.x=-.6-s2*.15;J.elR.rotation.x=-1.0;body.rotation.y=s2*.08;body.rotation.x=.06;}
     else if(pose==='tablet'){J.shL.rotation.x=-.35;J.elL.rotation.x=-1.25;J.shL.rotation.z=.12;J.shR.rotation.x=-.5+s*.1;J.elR.rotation.x=-1.3;J.shR.rotation.z=-.3;body.rotation.x=.05;body.rotation.y=s2*.06;}
-    else if(pose==='sit'){for(const k of['L','R']){J['hp'+k].rotation.x=-1.5;J['kn'+k].rotation.x=1.5;}const w=p.userData.worry?1-Math.max(0,power):0,lp=(a,b)=>a+(b-a)*w;J.shL.rotation.x=lp(-.72+s*.03,WP[0]);J.elL.rotation.x=lp(-.86+Math.sin(t*9+ph)*.04,WP[1]);J.shL.rotation.z=WP[2]*w;J.shL.rotation.y=WP[3]*w;J.shR.rotation.x=lp(-.72-s*.03,-.5);J.elR.rotation.x=lp(-.86+Math.cos(t*8+ph)*.04,-1.05);body.rotation.x=lp(.04,WP[4]);body.rotation.z=WP[5]*w;}
+    else if(pose==='sit'){J.shR.rotation.z=0;for(const k of['L','R']){J['hp'+k].rotation.x=-1.5;J['kn'+k].rotation.x=1.5;}const w=p.userData.worry?1-Math.max(0,power):0,lp=(a,b)=>a+(b-a)*w;J.shL.rotation.x=lp(-.72+s*.03,WP[0]);J.elL.rotation.x=lp(-.86+Math.sin(t*9+ph)*.04,WP[1]);J.shL.rotation.z=WP[2]*w;J.shL.rotation.y=WP[3]*w;J.shR.rotation.x=lp(-.72-s*.03,-.5);J.elR.rotation.x=lp(-.86+Math.cos(t*8+ph)*.04,-1.05);body.rotation.x=lp(.04,WP[4]);body.rotation.z=WP[5]*w;}
     else if(pose==='inspect'){body.rotation.x=.22+s2*.04;J.shL.rotation.x=-.7+s*.2;J.elL.rotation.x=-.5;J.shR.rotation.x=-.1;J.elR.rotation.x=-.2;}
     else{J.shL.rotation.x=J.shR.rotation.x=.3;J.shL.rotation.z=.12;J.shR.rotation.z=-.12;J.elL.rotation.x=J.elR.rotation.x=-.35;body.rotation.y=s2*.1;}
-    if(pose!=='sit'){const pw=Math.max(0,power),k=1-pw,mix=(o,a,v)=>{o.rotation[a]=o.rotation[a]*pw+v*k;};if(k>0){for(const d of['L','R']){mix(J['hp'+d],'x',-1.45);mix(J['kn'+d],'x',.35);mix(J['sh'+d],'x',-.25);mix(J['sh'+d],'z',0);mix(J['el'+d],'x',-.7);}mix(body,'x',.2);mix(body,'y',0);body.position.y*=pw;}p.position.y=-.8*k;}}
-  for(const w of W){w.p.position.x+=w.v*w.d*dt*Math.max(0,power);if(w.p.position.x>w.b)w.d=-1;if(w.p.position.x<w.a)w.d=1;w.p.rotation.y=w.d>0?PI/2:-PI/2;}
+    if(pose!=='sit'){const pw=Math.max(0,power),k=1-pw,mix=(o,a,v)=>{o.rotation[a]=o.rotation[a]*pw+v*k;};if(k>0){for(const d of['L','R']){mix(J['hp'+d],'x',-1.45);mix(J['kn'+d],'x',.35);mix(J['sh'+d],'x',-.25);mix(J['sh'+d],'z',0);mix(J['el'+d],'x',-.7);}mix(body,'x',.2);mix(body,'y',0);body.position.y*=pw;}p.position.y=-.8*k;}
+    if(cheer>.01){const c=cheer,wv=Math.sin(t*7+ph)*.22,mx=(o,ax,v)=>{o.rotation[ax]+=(v-o.rotation[ax])*c;};for(const d of['L','R']){const sg=d==='L'?1:-1;mx(J['sh'+d],'x',-2.85+wv*sg);mx(J['sh'+d],'z',sg*.3);mx(J['sh'+d],'y',0);mx(J['el'+d],'x',-.2);if(pose!=='sit'){mx(J['hp'+d],'x',0);mx(J['kn'+d],'x',0);}}if(pose!=='sit'){body.rotation.x*=(1-c);body.position.y=Math.abs(Math.sin(t*6+ph))*.08*c;}else{body.rotation.x*=(1-c);body.rotation.z*=(1-c);}}}
+  for(const w of W){w.p.position.x+=w.v*w.d*dt*Math.max(0,power)*(1-cheer);if(w.p.position.x>w.b)w.d=-1;if(w.p.position.x<w.a)w.d=1;w.p.rotation.y=w.d>0?PI/2:-PI/2;}
   lift.position.x=17+Math.sin(run*.16)*6;
   all.crane.position.x=-13+Math.sin(run*.07)*5;
 }
@@ -696,7 +697,7 @@ const GOAL=5e6,MAXC=5e4,KEY='vf-fund-v2',$=i=>document.getElementById(i);
 const API='https://script.google.com/macros/s/AKfycbxL9kTZLTMka2prgbeVSmWTOF14hZQMXoaqJJJkMMwkU4H3h2roX51AOErLbCp4ZaU7/exec';
 let fund={raised:0,count:0},synced=false,sending=false;try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v.raised==='number')fund={raised:v.raised,count:v.count|0};}catch(e){}
 const saveFund=()=>{try{localStorage.setItem(KEY,JSON.stringify(fund));}catch(e){}};
-async function pull(){if(sending)return;try{const r=await fetch(API,{cache:'no-store'}),d=await r.json();if(typeof d.raised!=='number')return;fund={raised:d.raised,count:d.count|0};if(!synced){synced=true;partied=fund.raised>=GOAL;}saveFund();fundUI();if(fund.raised>=GOAL&&!partied&&inv.hidden)celebrate();}catch(e){}}
+async function pull(){if(sending)return;try{const r=await fetch(API,{cache:'no-store'}),d=await r.json();if(typeof d.raised!=='number')return;fund={raised:d.raised,count:d.count|0};synced=true;saveFund();fundUI();if(fund.raised>=GOAL&&!partied&&inv.hidden)celebrate();}catch(e){}}
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 function lockUI(){const locked=fund.raised<GOAL,s0=photoOn;$('l-left').textContent=usd(GOAL-Math.min(fund.raised,GOAL));if(s0&&s0.form){$('flock').hidden=!locked;$('fpanel').querySelectorAll('form').forEach(f=>{f.hidden=locked||f.id!==s0.form;});}
   ST.forEach(s=>{if(s.form){s.chip.textContent=s.n+(locked?' · مغلق':'');const sm=s.el&&s.el.querySelector('small');if(sm)sm.textContent=locked?'مغلق حتى تشغيل المصنع':s.sub;}});}
@@ -739,18 +740,18 @@ fi.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;cons
   const en={n:name,a,no:d.no||fund.count,d:Date.now()};lastRc=receipt(en);$('i-rc').src=lastRc.url;
   $('i-okline').textContent='يا '+name.split(' ')[0]+'، سجلنا '+usd(a)+' في خزينة المصنع.';$('i-pct').textContent=(a/GOAL*100).toLocaleString('en-US',{maximumFractionDigits:3})+'%';fi.reset();ifields.hidden=true;iok.hidden=false;});
 $('i-dl').onclick=()=>{if(!lastRc)return;try{const l=document.createElement('a');l.href=lastRc.url;l.download=lastRc.name;document.body.append(l);l.click();l.remove();}catch(e){}};
-let partied=fund.raised>=GOAL;pull();setInterval(pull,30000);
-function celebrate(){partied=true;const pt=$('party');pt.classList.add('on');setTimeout(()=>pt.classList.remove('on'),9000);if(reduce)return;
+let partied=false;pull();setInterval(pull,30000);if(fund.raised>=GOAL)setTimeout(()=>{if(!partied&&inv.hidden)celebrate();},900);
+function celebrate(){partied=true;cheerUntil=T+28;const pt=$('party');$('party-sub').textContent='المبلغ اتجمع بالكامل'+(fund.count?' بمشاركة '+fund.count+' مستثمر':'')+'. النور نوّر والعمال فرحانين.';pt.classList.add('on');setTimeout(()=>pt.classList.remove('on'),12000);if(reduce)return;
   const c=$('confetti'),g=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cols=['#f26a1b','#35c98a','#ffd23f','#2f6fb5','#ff5d73','#ffffff'],em=['🎉','🎊','✨','🥳'];
-  const P=Array.from({length:190},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.9,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:7+Math.random()*8,h:4+Math.random()*6,c:cols[i%6],e:i%12===0?em[i%4]:null}));
-  const t0=performance.now();(function step(now){const el=(now-t0)/1000;g.clearRect(0,0,W,H);if(el>10)return;g.globalAlpha=el>8?1-(el-8)/2:1;
+  const P=Array.from({length:280},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.9,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:7+Math.random()*8,h:4+Math.random()*6,c:cols[i%6],e:i%12===0?em[i%4]:null}));
+  const t0=performance.now();(function step(now){const el=(now-t0)/1000;g.clearRect(0,0,W,H);if(el>16)return;g.globalAlpha=el>14?1-(el-14)/2:1;
     for(const p of P){p.x+=p.vx+Math.sin(el*2+p.r)*.8;p.y+=p.vy;p.r+=p.vr;if(p.y>H+30){p.y=-20;p.x=Math.random()*W;}g.save();g.translate(p.x,p.y);g.rotate(p.r);if(p.e){g.font='30px serif';g.fillText(p.e,-15,10);}else{g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);}g.restore();}
     requestAnimationFrame(step);})(t0);}
-window.__look=(p,t)=>{setTour(false);moving=false;camera.position.set(...p);curT.set(...t);controls.target.set(...t);camera.lookAt(curT);camera.fov=26;camera.updateProjectionMatrix();labelsEl.style.visibility='hidden';tick(.016);};window.__setFund=v=>{fund.raised=v;fundUI();power=-1;};window.__party=celebrate;
+window.__look=(p,t)=>{setTour(false);moving=false;camera.position.set(...p);curT.set(...t);controls.target.set(...t);camera.lookAt(curT);camera.fov=window.__fov||26;camera.updateProjectionMatrix();labelsEl.style.visibility='hidden';tick(.016);};window.__setFund=v=>{fund.raised=v;fundUI();power=-1;};window.__party=celebrate;
 function tick(dt){T+=dt;const tg=fund.raised>=GOAL?1:0;if(power<0){power=tg;applyPower(power);}else if(power!==tg){power=Math.max(0,Math.min(1,power+(tg>power?1:-1)*dt/3.5));applyPower(power);}
   run+=dt*power;for(const s of spins)s.rotation.y-=dt*.8*power;for(const f of fans)f.rotation.y+=dt*9*power;
   texStrip.offset.x-=dt*.25*power;texStripRaw.offset.x-=dt*.25*power;
-  poseAll(T,dt);camUpdate(dt);
+  cheer+=((T<cheerUntil?1:0)-cheer)*Math.min(1,dt*3);poseAll(T,dt);camUpdate(dt);
   kpiAcc+=dt;if(kpiAcc>.5){kpiAcc=0;kS.textContent=((45+Math.sin(T*.3)*.6)*power).toFixed(power>0?1:0);kT.textContent=Math.round(24+(217+Math.sin(T*.5)*2)*power)+'°';kL.textContent=Math.round(run*.75).toLocaleString('en-US');}
   composer.render();
   const w=innerWidth,h=innerHeight;

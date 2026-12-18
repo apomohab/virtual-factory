@@ -198,7 +198,7 @@ body:not(.funded) #hint{display:none}
 </style>
 <header class="hud" id="title">
   <div class="brand"><svg viewBox="0 0 64 44" width="52" height="36" role="img" aria-label="شعار المصنع"><path d="M8 22Q32 1 56 22Q32 43 8 22Z" fill="none" stroke="#eef2f5" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="22" r="8.5" fill="none" stroke="#eef2f5" stroke-width="3"/><circle cx="32" cy="22" r="3.2" fill="#eef2f5"/><path d="M32 2V42" stroke="#f26a1b" stroke-width="3.4" stroke-linecap="round"/></svg>
-  <h1>شركة الدهانات المديونة</h1></div>
+  <h1>شركة فيوتشر باينت</h1></div>
   <p>المصنع الافتراضي · خط طلاء رولات الألمنيوم · <span class="live" id="live">الشغل ماشي</span></p>
   <p style="direction:ltr;text-align:right">PVDF / HDPE / PE · 0.2 / 0.3 / 0.4 mm · 1.25–1.52 m</p>
 </header>
@@ -447,7 +447,7 @@ const finished=[];
 function drawLogo(g,cx,cy,r,fg,ac){g.lineJoin='round';g.lineWidth=r*.1;g.strokeStyle=fg;g.beginPath();g.moveTo(cx-r,cy);g.quadraticCurveTo(cx,cy-r*.95,cx+r,cy);g.quadraticCurveTo(cx,cy+r*.95,cx-r,cy);g.closePath();g.stroke();
   g.beginPath();g.arc(cx,cy,r*.36,0,7);g.stroke();g.fillStyle=fg;g.beginPath();g.arc(cx,cy,r*.14,0,7);g.fill();g.strokeStyle=ac;g.lineWidth=r*.12;g.lineCap='round';g.beginPath();g.moveTo(cx,cy-r*.9);g.lineTo(cx,cy+r*.9);g.stroke();}
 {const t=cv(1536,300,(g,w,h)=>{g.fillStyle='#10161c';g.fillRect(0,0,w,h);g.fillStyle='#f26a1b';g.fillRect(0,h-14,w,14);drawLogo(g,w-190,h/2-6,120,'#f3f5f7','#f26a1b');
-  g.fillStyle='#f3f5f7';g.font='700 80px "Cairo",Tahoma,sans-serif';g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillText('شركة الدهانات المديونة',w-380,h/2-4);});
+  g.fillStyle='#f3f5f7';g.font='700 80px "Cairo",Tahoma,sans-serif';g.textAlign='right';g.textBaseline='middle';g.direction='rtl';g.fillText('شركة فيوتشر باينت',w-380,h/2-4);});
  B(11.2,2.3,.1,mSteel,-15,6.1,-10.9);const m=new THREE.Mesh(new THREE.PlaneGeometry(11,2.15),new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.55,roughness:.5}));m.position.set(-15,6.1,-10.84);scene.add(m);}
 
 // المكاتب
@@ -648,7 +648,7 @@ let touring=!reduce,idx=0,segT=2.6,fromP=camera.position.clone(),fromT=ST[0].T.c
 const MOVE=2.6,HOLD=6;const tourBtn=document.getElementById('tour');
 function setTour(v){touring=v;tourBtn.textContent=v?'إيقاف الجولة':'تشغيل الجولة';}
 const photoEl=document.getElementById('photo');let photoOn=null;
-function photo(s){if(photoOn===s)return;photoOn=s;photoEl.classList.toggle('on',!!s);labelsEl.style.visibility=s?'hidden':'';photoEl.querySelectorAll('img').forEach(im=>im.classList.toggle('on',!!s&&im.id===s.ph));const fp=document.getElementById('fpanel');fp.hidden=!(s&&s.form);photoEl.classList.toggle('hasform',!!(s&&s.form));fp.querySelectorAll('form').forEach(f=>f.hidden=!s||f.id!==s.form);photoEl.classList.toggle('clear',!!s&&!s.ph);lockUI();if(s){document.getElementById('pname').textContent=s.n;document.getElementById('psub').textContent=s.sub+' · شركة الدهانات المديونة';}}
+function photo(s){if(photoOn===s)return;photoOn=s;photoEl.classList.toggle('on',!!s);labelsEl.style.visibility=s?'hidden':'';photoEl.querySelectorAll('img').forEach(im=>im.classList.toggle('on',!!s&&im.id===s.ph));const fp=document.getElementById('fpanel');fp.hidden=!(s&&s.form);photoEl.classList.toggle('hasform',!!(s&&s.form));fp.querySelectorAll('form').forEach(f=>f.hidden=!s||f.id!==s.form);photoEl.classList.toggle('clear',!!s&&!s.ph);lockUI();if(s){document.getElementById('pname').textContent=s.n;document.getElementById('psub').textContent=s.sub+' · شركة فيوتشر باينت';}}
 document.getElementById('pback').onclick=()=>go(0,true);document.getElementById('fclose').onclick=()=>go(0,true);
 const nextIdx=()=>{let j=idx;do{j=(j+1)%ST.length}while(ST[j].form);return j;};
 document.querySelectorAll('#fpanel form').forEach(f=>{const err=f.querySelector('.err'),fields=f.querySelector('.fields'),ok=f.querySelector('.ok');
@@ -711,12 +711,12 @@ function receipt(en){const W=1400,H=900,c=document.createElement('canvas');c.wid
   g.fillStyle='#f6f2ea';g.fillRect(0,0,W,H);g.strokeStyle='rgba(16,22,28,.045)';g.lineWidth=1;for(let i=-H;i<W;i+=26){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke();}
   g.strokeStyle='rgba(16,22,28,.25)';g.lineWidth=2;g.strokeRect(26,204,W-52,H-294);g.strokeStyle=ac;g.lineWidth=1;g.strokeRect(34,212,W-68,H-310);
   g.fillStyle=ink;g.fillRect(0,0,W,170);g.fillStyle=ac;g.fillRect(0,170,W,8);drawLogo(g,W-130,85,60,'#f3f5f7',ac);
-  g.textBaseline='middle';g.direction='rtl';g.textAlign='right';g.fillStyle='#f3f5f7';g.font='700 46px '+D;g.fillText('شركة الدهانات المديونة',W-230,68);g.font='400 24px '+B;g.fillStyle='#aeb9c4';g.fillText('المصنع الافتراضي · خزينة المصنع',W-230,120);
+  g.textBaseline='middle';g.direction='rtl';g.textAlign='right';g.fillStyle='#f3f5f7';g.font='700 46px '+D;g.fillText('شركة فيوتشر باينت',W-230,68);g.font='400 24px '+B;g.fillStyle='#aeb9c4';g.fillText('المصنع الافتراضي · خزينة المصنع',W-230,120);
   g.direction='ltr';g.textAlign='left';g.font='600 26px '+B;g.fillStyle='#f3f5f7';g.fillText('No. '+no,60,68);g.font='400 24px '+B;g.fillStyle='#aeb9c4';g.fillText(date,60,112);
   g.save();g.translate(W/2,H/2+50);g.rotate(-.33);g.globalAlpha=.07;g.fillStyle=ink;g.font='700 300px '+D;g.direction='rtl';g.textAlign='center';g.fillText('محاكاة',0,0);g.restore();
   g.direction='rtl';g.textAlign='center';g.fillStyle=ink;g.font='700 66px '+D;g.fillText('إيصال استثمار',W/2+70,275);
   g.fillStyle=ac;g.beginPath();if(g.roundRect)g.roundRect(W/2-350,252,150,46,23);else g.rect(W/2-350,252,150,46);g.fill();g.fillStyle='#fff';g.font='600 26px '+B;g.fillText('محاكاة',W/2-275,276);
-  const rows=[['سجّل السيد / السيدة',en.n],['مبلغاً افتراضياً قدره',usd(en.a)+' دولار أمريكي'],['للاستثمار في','شركة الدهانات المديونة'],['مقابل حصة افتراضية قدرها',pct+'% من المصنع']];
+  const rows=[['سجّل السيد / السيدة',en.n],['مبلغاً افتراضياً قدره',usd(en.a)+' دولار أمريكي'],['للاستثمار في','شركة فيوتشر باينت'],['مقابل حصة افتراضية قدرها',pct+'% من المصنع']];
   rows.forEach((r,i)=>{const y=395+i*84;g.textAlign='right';g.fillStyle='#5b6672';g.font='400 27px '+B;g.fillText(r[0],W-90,y);g.fillStyle=i===1||i===3?'#b4480c':ink;g.font='700 38px '+B;g.fillText(r[1],W-430,y);
     g.strokeStyle='rgba(16,22,28,.35)';g.lineWidth=1.5;g.lineCap='butt';g.setLineDash([3,6]);g.beginPath();g.moveTo(330,y+30);g.lineTo(W-430,y+30);g.stroke();g.setLineDash([]);});
   g.save();g.translate(190,560);g.rotate(-.2);g.strokeStyle=ac;g.globalAlpha=.85;g.lineWidth=5;g.beginPath();g.arc(0,0,92,0,7);g.stroke();g.lineWidth=2;g.beginPath();g.arc(0,0,80,0,7);g.stroke();drawLogo(g,0,-22,34,ac,ac);g.fillStyle=ac;g.textAlign='center';g.font='700 24px '+D;g.fillText('خزينة المصنع',0,28);g.font='600 17px '+B;g.fillText('محاكاة',0,56);g.restore();
